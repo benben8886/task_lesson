@@ -1,0 +1,126 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hqh-hyt"
+version = "2.0.0"
+description = "慧小眼 - 选煤厂工业智能诊断助手"
+readme = "readme.md"
+requires-python = ">=3.10,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "HQH Team" }]
+
+dependencies = [
+    "fastapi>=0.115,<0.120",
+    "uvicorn[standard]>=0.30,<0.35",
+    "gunicorn>=22.0,<24.0",
+    "pydantic>=2.9,<3.0",
+    "pydantic-settings>=2.5,<3.0",
+    "openai>=1.50,<2.0",
+    "networkx>=3.2,<4.0",
+    "pytz>=2024.1",
+    "pyyaml>=6.0,<7.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27,<0.29",
+    # ---- P1: 可观测性 / 韧性 ----
+    "structlog>=24.4,<26.0",
+    "asgi-correlation-id>=4.3,<5.0",
+    "prometheus-client>=0.21,<1.0",
+    "prometheus-fastapi-instrumentator>=7.0,<9.0",
+    "slowapi>=0.1.9,<1.0",
+    "tenacity>=9.0,<10.0",
+    # ---- P2: LangGraph 编排 + async 数据库 ----
+    "langgraph>=0.2,<1.0",
+    "langgraph-checkpoint-sqlite>=2.0,<3.0",
+    "aiomysql>=0.2,<1.0",
+    "aiosqlite>=0.20,<1.0",
+    # ---- P3: 手册语义检索（LangChain + FAISS + 中文 Embedding） ----
+    "langchain>=0.3,<1.0",
+    "langchain-community>=0.3,<1.0",
+    "langchain-huggingface>=0.1,<1.0",
+    "langchain-text-splitters>=0.3,<1.0",
+    "faiss-cpu>=1.8,<2.0",
+    "sentence-transformers>=3.0,<6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<9.0",
+    "pytest-asyncio>=0.24,<1.0",
+    "pytest-cov>=5.0,<7.0",
+    "respx>=0.21,<0.23",
+    "ruff>=0.7,<1.0",
+    "mypy>=1.11,<2.0",
+    "types-pyyaml",
+    "types-pytz",
+]
+
+[project.scripts]
+hqh = "hqh.__main__:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["hqh*"]
+
+[tool.setuptools.package-data]
+hqh = ["domain/prompts/*.j2"]
+
+# --- ruff -----------------------------------------------------------------
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+exclude = ["build", "dist", "__pycache__", ".venv"]
+
+[tool.ruff.lint]
+select = [
+    "E", "F", "W",   # pycodestyle / pyflakes
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "SIM",           # simplify
+    "RUF",           # ruff-specific
+]
+ignore = ["E501"]    # line length 由 formatter 处理
+
+[tool.ruff.format]
+quote-style = "double"
+
+# --- mypy -----------------------------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+mypy_path = "src"
+packages = ["hqh"]
+strict_optional = true
+warn_unused_ignores = true
+warn_return_any = true
+no_implicit_optional = true
+check_untyped_defs = true
+ignore_missing_imports = true
+
+# --- pytest ---------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers"
+markers = [
+    "integration: 需要外部依赖（MySQL/Redis）的集成测试",
+    "e2e: 端到端测试",
+]
+
+[tool.coverage.run]
+source = ["src/hqh"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]

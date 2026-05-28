@@ -1,0 +1,38 @@
+system_configs:
+  # ==========================================
+  # 1. 本服务 (hqh.api.app:app) 的启动设置
+  # ==========================================
+  HOST: "0.0.0.0"
+  PORT: 8082
+  TEST: False  # 设为 False 以使用真实 MySQL
+
+  # ==========================================
+  # 2. VLLM 大模型设置 (对应您的启动脚本)
+  # ==========================================
+  # 注意：您的启动脚本端口是 8002
+  VLLM_TEXT_AGENT_BASE: "http://localhost:8002/v1"
+  VLLM_VISION_BASE: "http://localhost:8002/v1"
+  
+  # 注意：您的启动脚本模型名是 qwen-vl-32b
+  Agent_MODEL_PATH: "qwen-vl-32b"
+  VISION_MODEL_PATH: "qwen-vl-32b"
+
+  # ==========================================
+  # 3. 数据库设置 (提取自 industrial_agent_v3.py)
+  # ==========================================
+  MYSQL_HOST: "192.168.1.215"
+  MYSQL_PORT: 3309
+  MYSQL_USER: "root"
+  MYSQL_PASS: "mysql123456"
+  MYSQL_DB: "zcs_airm_bizbasic_boot"
+  
+  # 可选：限制只访问特定的表（如果不需要限制，可以删掉这行或留空）
+  MYSQL_Table: [] 
+
+  # ==========================================
+  # 4. 知识库与图谱文件路径
+  # ==========================================
+  # 这些文件需要放在项目根目录（与 pyproject.toml 同级）
+  KG_FILE_NAME: "hqh_kg.json"
+  NODE_MAP_FILE_NAME: "node_to_chunks_v3.json"
+  KB_DIR_NAME: "knowledge_base_txt"

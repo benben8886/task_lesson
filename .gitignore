@@ -1,0 +1,27 @@
+dist/
+build/
+__pycache__/
+*.spec
+.idea/
+*.pyc
+
+# Python 工程
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+*.swp
+
+# 临时
+*.log

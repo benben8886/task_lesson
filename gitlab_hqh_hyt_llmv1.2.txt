@@ -1,0 +1,38 @@
+ Project 'hqh_hyt_llmv1.2' was successfully created.
+H
+hqh_hyt_llmv1.2 
+Project ID: 188
+0
+The repository for this project is empty
+You can get started by cloning the repository or start adding files to it with one of the following options.
+
+Command line instructions
+You can also upload existing files from your computer using the instructions below.
+
+
+Git global setup
+git config --global user.name "贾文斌"
+git config --global user.email "jiawenbin@zonechangestech.com"
+
+Create a new repository
+git clone http://192.168.1.30/jiawenbin/hqh_hyt_llmv1.2.git
+cd hqh_hyt_llmv1.2
+touch README.md
+git add README.md
+git commit -m "add README"
+git push -u origin master
+
+Push an existing folder
+cd existing_folder
+git init
+git remote add origin http://192.168.1.30/jiawenbin/hqh_hyt_llmv1.2.git
+git add .
+git commit -m "Initial commit"
+git push -u origin master
+
+Push an existing Git repository
+cd existing_repo
+git remote rename origin old-origin
+git remote add origin http://192.168.1.30/jiawenbin/hqh_hyt_llmv1.2.git
+git push -u origin --all
+git push -u origin --tags
